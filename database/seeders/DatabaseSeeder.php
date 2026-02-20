@@ -17,9 +17,14 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
+        $user=User::factory()->create([
+            'name' => 'Coffee Lover',
             'email' => 'test@example.com',
         ]);
+
+        $user->accessCard()->create([
+        'card_number' => 'OFFICE-001'
+    ]);
+    $this->call(ItemSeeder::class);
     }
 }
