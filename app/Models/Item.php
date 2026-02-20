@@ -12,7 +12,7 @@ class Item extends Model
         'price',
     ];
     public function orders(): BelongsToMany{
-        return $this->belongsToMany(Order::class);
+        return $this->belongsToMany(Order::class)->withPivot('quantity')->withTimestamps();;
     }
 
 }

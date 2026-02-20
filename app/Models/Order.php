@@ -18,7 +18,7 @@ class Order extends Model
         return $this->belongsTo(User::class);
     }
     public function items(): BelongsToMany{
-        return $this->belongsToMany(Item::class);
+        return $this->belongsToMany(Item::class)->withPivot('quantity')->withTimestamps();;
     }
 }
 
